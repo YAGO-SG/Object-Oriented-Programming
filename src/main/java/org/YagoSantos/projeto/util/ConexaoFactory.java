@@ -9,7 +9,7 @@ import java.sql.Statement;
 
 public class ConexaoFactory {
 
-    private static final String URL = "jdbc:sqlite:../../../../DataBase/bank.db";
+    private static final String URL = "jdbc:sqlite:database.db";
 
     private ConexaoFactory() {}
 
