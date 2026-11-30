@@ -22,7 +22,7 @@ public class ConexaoFactory {
     }
 
     public static void criarTabelas() {
-        String sql = "CREATE TABLE IF NOT EXISTS clientes (" +
+        String sqlClientes = "CREATE TABLE IF NOT EXISTS clientes (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
                 "nome TEXT NOT NULL," +
                 "endereco TEXT NOT NULL," +
@@ -31,9 +31,18 @@ public class ConexaoFactory {
                 "cpf TEXT NOT NULL" +
                 ");";
 
+        String sqlAcomodacoes = "CREATE TABLE IF NOT EXISTS acomodacoes (" +
+                "numero INTEGER PRIMARY KEY," +
+                "preco REAL NOT NULL," +
+                "capacidade INTEGER NOT NULL," +
+                "status VARCHAR(20) NOT NULL," +
+                "tipo VARCHAR(20) NOT NULL" +
+                ");";
+
         try (Connection conn = getConnection();
              Statement stmt = conn.createStatement()) {
-            stmt.execute(sql);
+            stmt.execute(sqlClientes);
+            stmt.execute(sqlAcomodacoes);
         } catch (SQLException e) {
             throw new ErroConexãoBancoDeDados("Erro ao criar tabelas no banco de dados: " + e.getMessage());
         }
