@@ -24,5 +24,6 @@ O sistema tem como objetivo gerenciar os fluxos operacionais de um hotel, desde 
 * **Ambiente de Desenvolvimento:** IntelliJ IDEA 
 * **Gerenciamento de Dependências:** Maven 
 * **Controle de Versão:** Git & GitHub
+* **Banco de dados:** SQLite
 
 ---
