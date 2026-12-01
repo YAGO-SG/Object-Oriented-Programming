@@ -39,10 +39,17 @@ public class ConexaoFactory {
                 "tipo VARCHAR(20) NOT NULL" +
                 ");";
 
+        String sqlProdutos = "CREATE TABLE IF NOT EXISTS produtos (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "nome TEXT NOT NULL," +
+                "preco REAL NOT NULL" +
+                ");";
+
         try (Connection conn = getConnection();
              Statement stmt = conn.createStatement()) {
             stmt.execute(sqlClientes);
             stmt.execute(sqlAcomodacoes);
+            stmt.execute(sqlProdutos);
         } catch (SQLException e) {
             throw new ErroConexãoBancoDeDados("Erro ao criar tabelas no banco de dados: " + e.getMessage());
         }
