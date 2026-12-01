@@ -47,7 +47,7 @@ public class ConexaoFactory {
 
         String sqlHospedagens = "CREATE TABLE IF NOT EXISTS hospedagens (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
-                "cliente_id INTEGER NOT NULL," +
+                "cliente_cpf TEXT NOT NULL," +
                 "acomodacao_numero INTEGER NOT NULL," +
                 "entrada_prevista TEXT NOT NULL," +
                 "saida_prevista TEXT NOT NULL," +
@@ -55,7 +55,7 @@ public class ConexaoFactory {
                 "saida_real TEXT," +
                 "status VARCHAR(20) NOT NULL," +
                 "valor_total REAL DEFAULT 0.0," +
-                "FOREIGN KEY (cliente_id) REFERENCES clientes(id)," +
+                "FOREIGN KEY (cliente_cpf) REFERENCES clientes(cpf)," +
                 "FOREIGN KEY (acomodacao_numero) REFERENCES acomodacoes(numero)" +
                 ");";
 
