@@ -1,17 +1,54 @@
 package org.YagoSantos.projeto;
 
+import corejava.Console;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+    public static void main(String[] args) {
+
+        PrincipalCliente principalCliente = new PrincipalCliente();
+        PrincipalAcomodacoes principalAcomodacoes = new PrincipalAcomodacoes();
+        PrincipalHospedagem principalHospedagem = new PrincipalHospedagem();
+        PrincipalProduto principalProduto = new PrincipalProduto();
+
+        boolean continua = true;
+
+        while (continua) {
+            System.out.println("=== Sistema de Gerenciamento de Hotel ===");
+            System.out.println("1. Gerenciar Clientes");
+            System.out.println("2. Gerenciar Acomodações");
+            System.out.println("3. Gerenciar Hospedagens");
+            System.out.println("4. Gerenciar Produtos");
+            System.out.println("5. Sair");
+
+            int opcao = Console.readInt("Escolha uma opção (1-5): ");
+            switch (opcao) {
+                case 1 -> {
+                    principalCliente.main();
+                }
+
+                case 2 -> {
+                    principalAcomodacoes.main();
+                }
+
+                case 3 -> {
+                    principalHospedagem.main();
+                }
+
+                case 4 -> {
+                    principalProduto.main();
+                }
+
+                case 5 -> {
+                    continua = false;
+                    System.out.println("Saindo do sistema...");
+                    break;
+                }
+
+                default -> System.out.println("Opção inválida. Por favor, escolha uma opção válida.");
+            }
         }
     }
 }
