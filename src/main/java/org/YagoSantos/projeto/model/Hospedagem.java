@@ -3,6 +3,8 @@ package org.YagoSantos.projeto.model;
 import org.YagoSantos.projeto.enums.StatusHospedagem;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 
 public class Hospedagem {
     private int id;
@@ -109,5 +111,56 @@ public class Hospedagem {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    @Override
+    public String toString() {
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        Locale ptBR = new Locale("pt", "BR");
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("\n--------------------------------------------------\n");
+        sb.append(String.format("HOSPEDAGEM #%d | Status: %s%n",
+                this.id,
+                this.status != null ? this.status : "N/A"));
+        sb.append("--------------------------------------------------\n");
+
+        if (this.cliente != null) {
+            sb.append(String.format("Hóspede: %s (CPF: %s)%n",
+                    this.cliente.getNome(),
+                    this.cliente.getCPF()));
+        }
+
+        if (this.acomodacao != null) {
+            sb.append(String.format(ptBR, "Acomodação: Quarto %d (%s) - Diária: R$ %.2f%n",
+                    this.acomodacao.getNumeroQuarto(),
+                    this.acomodacao.getTipo(),
+                    this.acomodacao.getPrecoDiaria()));
+        }
+
+        sb.append(String.format("Entrada Prevista: %s%n",
+                this.entradaPrevista != null ? this.entradaPrevista.format(fmt) : "N/A"));
+        sb.append(String.format("Saída Prevista:   %s%n",
+                this.saidaPrevista != null ? this.saidaPrevista.format(fmt) : "N/A"));
+
+        if (this.entradaReal != null) {
+            sb.append(String.format("Check-in Real:    %s%n", this.entradaReal.format(fmt)));
+        } else {
+            sb.append("Entrada real:    Não realizado\n");
+        }
+
+        if (this.saidaReal != null) {
+            sb.append(String.format("Check-out Real:   %s%n", this.saidaReal.format(fmt)));
+        } else {
+            sb.append("Saida real:   Em aberto\n");
+        }
+
+        if (this.valorTotal > 0) {
+            sb.append(String.format(ptBR, "Valor Total Pago: R$ %.2f%n", this.valorTotal));
+        }
+
+        sb.append("--------------------------------------------------\n");
+
+        return sb.toString();
     }
 }
