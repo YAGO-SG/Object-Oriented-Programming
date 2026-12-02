@@ -12,6 +12,7 @@ public class Main {
         PrincipalAcomodacoes principalAcomodacoes = new PrincipalAcomodacoes();
         PrincipalHospedagem principalHospedagem = new PrincipalHospedagem();
         PrincipalProduto principalProduto = new PrincipalProduto();
+        PrincipalConsumo principalConsumo = new PrincipalConsumo();
 
         boolean continua = true;
 
@@ -21,7 +22,8 @@ public class Main {
             System.out.println("2. Gerenciar Acomodações");
             System.out.println("3. Gerenciar Hospedagens");
             System.out.println("4. Gerenciar Produtos");
-            System.out.println("5. Sair");
+            System.out.println("5. Gerenciar Consumo");
+            System.out.println("6. Sair");
 
             int opcao = Console.readInt("Escolha uma opção (1-5): ");
             switch (opcao) {
@@ -42,6 +44,10 @@ public class Main {
                 }
 
                 case 5 -> {
+                    principalConsumo.main();
+                }
+
+                case 6 -> {
                     continua = false;
                     System.out.println("Saindo do sistema...");
                     break;
