@@ -15,7 +15,11 @@ public class ConexaoFactory {
 
     public static Connection getConnection() {
         try {
-            return DriverManager.getConnection(URL);
+            Connection conn = DriverManager.getConnection(URL);
+            try (Statement stmt = conn.createStatement()) {
+                stmt.execute("PRAGMA foreign_keys = ON;");
+            }
+            return conn;
         } catch (SQLException e) {
             throw new ErroConexãoBancoDeDados("Erro ao conectar ao banco de dados: " + e.getMessage());
         }
@@ -28,7 +32,7 @@ public class ConexaoFactory {
                 "endereco TEXT NOT NULL," +
                 "telefone TEXT NOT NULL," +
                 "email TEXT NOT NULL," +
-                "cpf TEXT NOT NULL" +
+                "cpf TEXT NOT NULL UNIQUE" +
                 ");";
 
         String sqlAcomodacoes = "CREATE TABLE IF NOT EXISTS acomodacoes (" +
