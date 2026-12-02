@@ -74,6 +74,17 @@ public class ConexaoFactory {
                 "FOREIGN KEY (hospedagem_id) REFERENCES hospedagens(id) " +
                 ");";
 
+        String sqlFatura = "CREATE TABLE IF NOT EXISTS fatura (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "hospedagem_id INTEGER NOT NULL, " +
+                "dataEmissao TXT NOT NULL, " +
+                "numDiarias INTEGER NOT NULL, " +
+                "valorDiarias REAL NOT NULL, " +
+                "valorConsumido REAL NOT NULL, " +
+                "valorTotal REAL NOT NULL, " +
+                "FOREIGN KEY (hospedagem_id) REFERENCES hospedagens(id)" +
+                ");";   
+
         try (Connection conn = getConnection();
              Statement stmt = conn.createStatement()) {
             stmt.execute(sqlClientes);
@@ -81,6 +92,7 @@ public class ConexaoFactory {
             stmt.execute(sqlProdutos);
             stmt.execute(sqlHospedagens);
             stmt.execute(sqlConsumo);
+            stmt.execute(sqlFatura);
         } catch (SQLException e) {
             throw new ErroConexãoBancoDeDados("Erro ao criar tabelas no banco de dados: " + e.getMessage());
         }
