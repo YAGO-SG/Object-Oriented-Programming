@@ -8,7 +8,7 @@ import org.YagoSantos.projeto.util.ConexaoFactory;
 import java.util.List;
 
 public class PrincipalProduto {
-    public static void main(String[] args) {
+    public static void main() {
         ConexaoFactory.criarTabelas();
 
         ProdutoService produtoService = new ProdutoService();
@@ -78,7 +78,7 @@ public class PrincipalProduto {
                     if (!produtos.isEmpty()) {
                         System.out.println('\n' + "=================PRODUTOS=================");
                         for (Produto produto : produtos) {
-                            System.out.println("ID: " + produto.getId() + ", Nome: " + produto.getNome() + ", Preço: " + produto.getPreco());
+                            System.out.println("ID: " + produto.getId() + ",   " + produto.getNome() + ", R$ " + produto.getPreco());
                         }
                     } else {
                         System.out.println("Nenhum produto encontrado.");

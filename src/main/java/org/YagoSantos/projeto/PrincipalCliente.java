@@ -8,7 +8,7 @@ import org.YagoSantos.projeto.util.ConexaoFactory;
 import java.util.Collection;
 
 public class PrincipalCliente {
-    public static void main(String[] args) {
+    public static void main() {
 
         ConexaoFactory.criarTabelas();
 
@@ -30,7 +30,7 @@ public class PrincipalCliente {
             System.out.println("3. Alterar dados de um cliente");
             System.out.println("4. Remover um cliente do banco de dados");//Deve remover todo o historico de hospedagem deste cliente
             System.out.println("5. Listar todos os clientes por nome");
-            System.out.println("5. Voltar");
+            System.out.println("6. Voltar");
 
             int opcao = Console.readInt('\n' + "Digite um número entre 1 e 6:");
 

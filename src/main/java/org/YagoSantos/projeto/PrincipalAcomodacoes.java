@@ -9,7 +9,7 @@ import org.YagoSantos.projeto.util.ConexaoFactory;
 
 public class PrincipalAcomodacoes {
 
-    public static void main(String[] args) {
+    public static void main() {
         ConexaoFactory.criarTabelas();
 
         AcomodacoesService acomodacoesService = new AcomodacoesService();
