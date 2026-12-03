@@ -6,6 +6,7 @@ import org.YagoSantos.projeto.service.ClienteService;
 import org.YagoSantos.projeto.util.ConexaoFactory;
 
 import java.util.Collection;
+import java.util.List;
 
 public class PrincipalCliente {
     public static void main() {
@@ -98,6 +99,13 @@ public class PrincipalCliente {
                     if(opcao3.equals("s")) {
                         clienteService.remover(cpf);
                         System.out.println("Cliente removido com sucesso!");
+                    }
+                }
+
+                case 5 -> {
+                    List<Cliente> clientes = clienteService.listarTodos();
+                    for (Cliente cliente1: clientes) {
+                        System.out.println(cliente1.toString());
                     }
                 }
 
