@@ -5,9 +5,11 @@ import org.YagoSantos.projeto.enums.StatusAcomodações;
 import org.YagoSantos.projeto.enums.StatusHospedagem;
 import org.YagoSantos.projeto.model.Acomodacoes;
 import org.YagoSantos.projeto.model.Cliente;
+import org.YagoSantos.projeto.model.Fatura;
 import org.YagoSantos.projeto.model.Hospedagem;
 import org.YagoSantos.projeto.service.AcomodacoesService;
 import org.YagoSantos.projeto.service.ClienteService;
+import org.YagoSantos.projeto.service.FaturaService;
 import org.YagoSantos.projeto.service.HospedagemService;
 import org.YagoSantos.projeto.util.ConexaoFactory;
 
@@ -22,6 +24,9 @@ public class PrincipalHospedagem {
         HospedagemService hospedagemService = new HospedagemService();
         ClienteService clienteService = new ClienteService();
         AcomodacoesService acomodacoesService = new AcomodacoesService();
+        FaturaService faturaService = new FaturaService();
+
+        PrincipalFatura principalFatura = new PrincipalFatura();
 
         Cliente cliente;
         Acomodacoes acomodacoes;
@@ -111,12 +116,7 @@ public class PrincipalHospedagem {
                     } else {
                         System.out.println("Histórico de hospedagens:");
                         for (Hospedagem hospedagem : historicoHospedagens) {
-                            System.out.println("Cliente: " + hospedagem.getCliente().getNome());
-                            System.out.println("Acomodação: " + hospedagem.getAcomodacao().getTipo() + " - Quarto Nº " + hospedagem.getAcomodacao().getNumeroQuarto());
-                            System.out.println("Entrada prevista: " + hospedagem.getEntradaPrevista());
-                            System.out.println("Saída prevista: " + hospedagem.getSaidaPrevista());
-                            System.out.println("Status: " + hospedagem.getStatus());
-                            System.out.println("-----------------------------");
+                            System.out.println(hospedagem.toString());
                         }
                     }
                 }
@@ -128,7 +128,8 @@ public class PrincipalHospedagem {
 
                 case 5 -> {
                     String cpf = Console.readLine('\n' + "Digite seu CPF: ");
-                    hospedagemService.check_out(cpf);
+                    Fatura fatura = faturaService.realizarCheckOut(cpf);
+                    principalFatura.main(fatura);
                 }
 
                 case 6 -> {
