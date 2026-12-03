@@ -1,14 +1,17 @@
 package org.YagoSantos.projeto.service;
 
 import org.YagoSantos.projeto.dao.AcomodacoesDao;
+import org.YagoSantos.projeto.dao.FaturaDao;
 import org.YagoSantos.projeto.dao.HospedagemDao;
 import org.YagoSantos.projeto.dao.Impl.AcomodacoesDaoImpl;
+import org.YagoSantos.projeto.dao.Impl.FaturaDaoImpl;
 import org.YagoSantos.projeto.dao.Impl.HospedagemDaoImpl;
 import org.YagoSantos.projeto.enums.StatusAcomodações;
 import org.YagoSantos.projeto.enums.StatusHospedagem;
 import org.YagoSantos.projeto.exception.ErroCadastrarHospedagemException;
 import org.YagoSantos.projeto.exception.ErroCheckOutHospedagemException;
 import org.YagoSantos.projeto.exception.ImpossívelAlterarHospedagem;
+import org.YagoSantos.projeto.model.Fatura;
 import org.YagoSantos.projeto.model.Hospedagem;
 
 import java.time.LocalDateTime;
@@ -43,12 +46,6 @@ public class HospedagemService {
 
 
     public void atualizar(Hospedagem hospedagem) {
-        if(hospedagem.getStatus().name().equals("EM_ANDAMENTO")
-                || hospedagem.getStatus().name().equals("FINALIZADA")
-                || hospedagem.getStatus().name().equals("CANCELADA")) {
-            throw new ImpossívelAlterarHospedagem("Não é possível alterar uma hospedagem que já está em andamento, finalizada ou cancelada.");
-        }
-
         hospedagemDao.atualizar(hospedagem);
     }
 
@@ -66,23 +63,6 @@ public class HospedagemService {
         hospedagemDao.atualizar(hospedagem);
     }
 
-
-    //Realizar a fatura da hospedagem, alterando o status da hospedagem para FINALIZADA e o status da acomodação para DISPONIVEL
-    public void check_out(String clienteCPF) {
-        Hospedagem hospedagem = buscarHospedagem(clienteCPF, StatusHospedagem.EM_ANDAMENTO);
-        if(hospedagem == null) {
-            throw new ErroCheckOutHospedagemException("Não é possível realizar o check-out, pois não há hospedagem em andamento para o cliente com CPF: " + clienteCPF);
-        }
-
-        LocalDateTime check_out_time = LocalDateTime.now(); //Define quando o cliente realmente saiu da acomodação
-        hospedagem.setSaidaReal(check_out_time);
-
-        hospedagem.setStatus(StatusHospedagem.FINALIZADA);
-        hospedagem.getAcomodacao().setStatus(StatusAcomodações.DISPONIVEL);
-
-        acomodacoesDao.atualizar(hospedagem.getAcomodacao());
-        hospedagemDao.atualizar(hospedagem);
-    }
 
     public void cancelarHospedagem(String clienteCPF) {
         Hospedagem hospedagem = buscarHospedagem(clienteCPF, StatusHospedagem.RESERVADA);
