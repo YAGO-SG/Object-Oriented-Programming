@@ -1,6 +1,7 @@
 package org.YagoSantos.projeto;
 
 import corejava.Console;
+import org.YagoSantos.projeto.model.Fatura;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -13,6 +14,7 @@ public class Main {
         PrincipalHospedagem principalHospedagem = new PrincipalHospedagem();
         PrincipalProduto principalProduto = new PrincipalProduto();
         PrincipalConsumo principalConsumo = new PrincipalConsumo();
+        PrincipalFatura principalFatura = new PrincipalFatura();
 
         boolean continua = true;
 
@@ -23,9 +25,10 @@ public class Main {
             System.out.println("3. Gerenciar Hospedagens");
             System.out.println("4. Gerenciar Produtos");
             System.out.println("5. Gerenciar Consumo");
-            System.out.println("6. Sair");
+            System.out.println("6. Gerenciar Fatura");
+            System.out.println("7. Sair");
 
-            int opcao = Console.readInt("Escolha uma opção (1-5): ");
+            int opcao = Console.readInt("Escolha uma opção (1-71): ");
             switch (opcao) {
                 case 1 -> {
                     principalCliente.main();
@@ -48,6 +51,11 @@ public class Main {
                 }
 
                 case 6 -> {
+                    Fatura fatura = null;
+                    principalFatura.main(fatura);
+                }
+
+                case 7 -> {
                     continua = false;
                     System.out.println("Saindo do sistema...");
                     break;
