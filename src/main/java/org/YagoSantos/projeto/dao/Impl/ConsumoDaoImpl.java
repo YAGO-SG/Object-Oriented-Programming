@@ -3,14 +3,19 @@ package org.YagoSantos.projeto.dao.Impl;
 import org.YagoSantos.projeto.dao.ConsumoDao;
 import org.YagoSantos.projeto.dao.HospedagemDao;
 import org.YagoSantos.projeto.dao.ProdutoDao;
+import org.YagoSantos.projeto.exception.ListaNãoColetadaException;
+import org.YagoSantos.projeto.model.Acomodacoes;
 import org.YagoSantos.projeto.model.Consumo;
 import org.YagoSantos.projeto.model.Hospedagem;
 import org.YagoSantos.projeto.model.Produto;
+import org.YagoSantos.projeto.util.ConexaoFactory;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ConsumoDaoImpl extends DaoGenericoImpl<Consumo, Integer> implements ConsumoDao {
@@ -64,4 +69,22 @@ public class ConsumoDaoImpl extends DaoGenericoImpl<Consumo, Integer> implements
 
         return consumo;
     };
+
+    public List<Consumo> listarPorHospedagem(int hospedagemId) {
+        String sql = "SELECT * FROM consumo WHERE hospedagem_id = ?";
+        List<Consumo> lista = new ArrayList<>();
+
+        try(Connection conn = ConexaoFactory.getConnection();
+        PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, hospedagemId);
+            try(ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapearResultSet(rs));
+                }
+            };
+            return lista;
+        } catch (SQLException e) {
+            throw new ListaNãoColetadaException("Não foi possível coletar lista de consumos por hospedagem: " + e.getMessage());
+        }
+    }
 }
