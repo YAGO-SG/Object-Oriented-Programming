@@ -54,4 +54,20 @@ public class Cliente {
     public void setCPF(String CPF) {
         this.CPF = CPF;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("\n--------------------------------------------------\n");
+        sb.append(String.format("CLIENTE: %s%n", this.nome != null ? this.nome : "N/A"));
+        sb.append("--------------------------------------------------\n");
+        sb.append(String.format("CPF:      %s%n", this.CPF != null ? this.CPF : "N/A"));
+        sb.append(String.format("Telefone: %s%n", this.telefone != null ? this.telefone : "N/A"));
+        sb.append(String.format("E-mail:   %s%n", this.email != null ? this.email : "N/A"));
+        sb.append(String.format("Endereço: %s%n", this.endereco != null ? this.endereco : "N/A"));
+        sb.append("--------------------------------------------------\n");
+
+        return sb.toString();
+    }
 }
